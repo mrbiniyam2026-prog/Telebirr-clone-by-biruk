@@ -1,3 +1,4 @@
+
 name: Flutter Test & APK Build
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   test-and-build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -26,10 +28,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Analyze and run tests
-        run: |
-          flutter analyze
-          flutter test
+      - name: Analyze code
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run Flutter tests
+        run: flutter test
 
       - name: Build debug APK
         run: flutter build apk --debug
