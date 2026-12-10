@@ -58,31 +58,31 @@ class GridContent extends StatelessWidget {
 }
 
 class GridIcons extends StatelessWidget {
-  final IconData icon;
+  final Object icon;
   const GridIcons({
     super.key,
     required this.icon,
   });
 
+  Widget _buildIcon() {
+    const color = Color.fromRGBO(140, 197, 68, 0.85);
+    if (icon is FaIconData) {
+      return FaIcon(icon as FaIconData, color: color, size: 30);
+    }
+    return Icon(icon as IconData, color: color, size: 30);
+  }
+
   @override
-  Widget build(BuildContextcontext) {
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: icon == Icons.ad_units_outlined
           ? Badge(
               label: const Text('+10%'),
               backgroundColor: Colors.amber,
-              child: Icon(
-                icon,
-                color: const Color.fromRGBO(140, 197, 68, 0.85),
-                size: 30,
-              ),
+              child: _buildIcon(),
             )
-          : Icon(
-              icon,
-              color: const Color.fromRGBO(140, 197, 68, 0.85),
-              size: 30,
-            ),
+          : _buildIcon(),
     );
   }
 }
@@ -104,7 +104,7 @@ List<Widget> bottomGridIcon = const [
   Image(image: AssetImage('images/christmas.png'), width: 70),
   Image(image: AssetImage('images/ethio-logo.png'), width: 30),
   GridIcons(icon: Icons.calendar_month_outlined),
-  GridIcons(icon: FontAwesomeIcons.bank),
+  GridIcons(icon: FontAwesomeIcons.buildingColumns),
   GridIcons(icon: Icons.wallet_sharp),
   GridIcons(icon: Icons.payments_outlined),
   GridIcons(icon: Icons.location_on),
